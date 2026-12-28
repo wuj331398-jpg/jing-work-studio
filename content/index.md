@@ -4,7 +4,7 @@ title: jing-work.studio
 
 <div class="dappled-frame">
 
-![](assets/dappled-banner.png)
+![](assets/pixel-cat-banner.svg)
 
 </div>
 
