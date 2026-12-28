@@ -79,7 +79,7 @@ plugins:
     order: 50
     layout:
       position: right
-      priority: 10
+      priority: 20
       condition: not-index
   - source: "@quartz-community/description"
     enabled: true
@@ -155,22 +155,20 @@ plugins:
       showTags: false
       hideTagPages: true
       hideFolderPages: true
-      linkToMore: 笔记/
     layout:
       position: left
       priority: 40
       display: desktop-only
-      condition: is-index
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      title: 目录
+      title: 内容分类
       folderDefaultState: open
       folderClickBehavior: link
+      useSavedState: false
     layout:
-      position: left
-      priority: 50
-      condition: not-index
+      position: right
+      priority: 5
   - source: "@quartz-community/graph"
     enabled: false
     layout:
@@ -180,7 +178,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 30
+      priority: 35
       condition: not-index
   - source: "@quartz-community/breadcrumbs"
     enabled: true
@@ -213,7 +211,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/wuj331398-jpg/jing-work-studio
-        关于与近况: /关于与近况
+        关于与近况: /个人生活/关于与近况
         RSS: /index.xml
     layout:
       position: footer
@@ -241,6 +239,8 @@ plugins:
   - source: "@quartz-community/stacked-pages"
     enabled: false
 layout:
+  sidebars:
+    right: scroll
   groups:
     headerRow:
       priority: 10

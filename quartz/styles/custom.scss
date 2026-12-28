@@ -174,6 +174,201 @@ tbody {
 }
 
 // ==========================================================================
+// Right Sidebar — Warm Module Navigation (学习记录 / 工作进度 / 个人生活 / 兴趣爱好)
+// ==========================================================================
+.sidebar.right {
+  .explorer {
+    width: 100%;
+    overflow: visible;
+
+    button.desktop-explorer {
+      width: 100%;
+      justify-content: space-between;
+      padding-bottom: 0.48rem;
+      border-bottom: 1px dotted var(--editorial-dotted);
+
+      h2 {
+        font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: 0.02em;
+      }
+
+      .fold {
+        color: var(--gray);
+        margin-left: 0.4rem;
+      }
+    }
+
+    .explorer-content {
+      margin-top: 0.72rem;
+      overflow-y: visible;
+
+      ul.explorer-ul > li.nav-folder {
+        margin-bottom: 0.78rem;
+
+        &:last-of-type {
+          margin-bottom: 0.15rem;
+        }
+
+        // Top-level module titles: 学习记录, 工作进度, 个人生活, 兴趣爱好
+        & > .folder-container {
+          color: var(--dark);
+          font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+          font-size: 0.95rem;
+          font-weight: 700;
+          letter-spacing: 0.01em;
+
+          &:hover {
+            color: var(--tertiary);
+          }
+
+          & > .folder-icon {
+            color: var(--secondary);
+            margin-right: 0.36rem;
+          }
+        }
+      }
+
+      // Nested sub-modules inside 学习记录: 数字IC前端设计, 验证
+      .folder-outer > ul {
+        margin-left: 5px;
+        padding-left: 0.78rem;
+        margin-top: 0.22rem;
+        border-left: 1px solid var(--lightgray);
+
+        & > li.nav-folder {
+          margin-bottom: 0.34rem;
+
+          &:last-of-type {
+            margin-bottom: 0.08rem;
+          }
+
+          & > .folder-container {
+            color: var(--secondary);
+            font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+            font-size: 0.89rem;
+            font-weight: 600;
+
+            &:hover {
+              color: var(--tertiary);
+            }
+
+            & > .folder-icon {
+              color: var(--gray);
+              margin-right: 0.32rem;
+            }
+          }
+        }
+      }
+
+      // Notes listed under each module
+      li.nav-file {
+        margin: 0.14rem 0;
+
+        & > a {
+          display: block;
+          font-size: 0.86rem;
+          font-weight: 400;
+          line-height: 1.5;
+          color: var(--darkgray);
+          opacity: 0.84;
+
+          &:hover {
+            color: var(--tertiary);
+            opacity: 1;
+          }
+
+          &.active {
+            color: var(--tertiary);
+            font-weight: 600;
+            opacity: 1;
+          }
+        }
+      }
+
+      // Folders without child notes yet: hide dangling empty guide line while keeping link clickable
+      li.nav-folder:not(:has(> .folder-outer > ul > li:not(.tree-item-spacer))) {
+        & > .folder-outer {
+          display: none;
+        }
+
+        & > .folder-container > .folder-icon {
+          opacity: 0.38;
+        }
+      }
+    }
+  }
+
+  // Clean separation above TOC & Backlinks on subpages
+  .toc,
+  .backlinks {
+    border-top: 1px dotted var(--editorial-dotted);
+    padding-top: 0.95rem;
+    margin-top: 0.2rem;
+
+    h3,
+    button.toc-header h3 {
+      font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+  }
+
+  // Keep right-sidebar module navigation inline and clean on tablet & mobile
+  @media all and not ($desktop) {
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px dotted var(--editorial-dotted);
+    flex-direction: column;
+    gap: 1.2rem;
+
+    & > * {
+      flex: 0 0 auto;
+      max-height: none;
+      width: 100%;
+    }
+  }
+
+  @media all and ($mobile) {
+    .explorer {
+      order: 0;
+      width: 100%;
+      flex: 0 0 auto !important;
+      overflow: visible;
+
+      button.mobile-explorer {
+        display: none !important;
+      }
+
+      button.desktop-explorer {
+        display: flex !important;
+      }
+
+      .explorer-content {
+        position: static !important;
+        transform: none !important;
+        visibility: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin-top: 0.72rem !important;
+        z-index: auto !important;
+        background: transparent !important;
+      }
+
+      &.collapsed > .explorer-content {
+        display: none !important;
+      }
+    }
+  }
+}
+
+// ==========================================================================
 // Homepage (body[data-slug="index"]) — Faithful jzhao.xyz Layout in Warm Tone
 // ==========================================================================
 body[data-slug="index"] {
