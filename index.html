@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jing-work.studio — 学习与工作空间</title>
+  <meta name="description" content="jing-work.studio · 个人学习、科研探索与工程实践的极简数字空间。" />
+  <style>
+    :root,
+    :root[data-theme="light"] {
+      --bg: #FBFBFD;
+      --bg-secondary: #F5F5F7;
+      --card: #FFFFFF;
+      --nav-bg: rgba(251, 251, 253, 0.78);
+      --text: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --border: rgba(0, 0, 0, 0.06);
+      --border-hover: rgba(0, 0, 0, 0.14);
+      --accent: #0071E3;
+      --accent-hover: #0077ED;
+      --accent-soft: rgba(0, 113, 227, 0.09);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.08);
+      --pill-bg: #F5F5F7;
+      --gradient-hero: radial-gradient(60% 50% at 50% 0%, rgba(0, 113, 227, 0.07) 0%, rgba(251, 251, 253, 0) 100%);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --bg-secondary: #161617;
+      --card: #161617;
+      --nav-bg: rgba(0, 0, 0, 0.76);
+      --text: #F5F5F7;
+      --text-secondary: #A1A1A6;
+      --text-tertiary: #86868B;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --accent: #2997FF;
+      --accent-hover: #47A6FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.65);
+      --pill-bg: #1D1D1F;
+      --gradient-hero: radial-gradient(60% 50% at 50% 0%, rgba(41, 151, 255, 0.12) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--gradient-hero);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.35s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Apple-style Translucent Global Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 52px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-hover);
+      transform: scale(1.05);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 112px 0 84px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: clamp(38px, 6.2vw, 62px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .hero p {
+      margin: 22px auto 34px;
+      max-width: 560px;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+      line-height: 1.55;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn-apple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-apple:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-apple {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .link-apple:hover {
+      text-decoration: underline;
+    }
+
+    /* Bento Grid Section */
+    .section {
+      padding: 28px 0 64px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Featured Project Card */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .featured-visual {
+      border-radius: 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 10;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    /* Clean List Inside Cards */
+    .clean-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+    }
+
+    .clean-list li {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .clean-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .clean-list .meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    /* Quick Notes Log */
+    .note-box {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+      min-height: 88px;
+      transition: border-color 0.2s ease;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent);
+    }
+
+    .note-status {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Contact Band */
+    .contact-card {
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+    }
+
+    .contact-card h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .contact-card p {
+      margin: 10px auto 24px;
+      max-width: 440px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .contact-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 820px) {
+      .span-7, .span-5, .span-6 {
+        grid-column: span 12;
+      }
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 76px 0 56px;
+      }
+      .card {
+        padding: 24px;
+      }
+      nav {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>jing-work.studio</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <a href="#projects">作品</a>
+        <a href="#focus">学习与专注</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="切换浅色或深色外观" title="切换外观">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">jing-work.studio · Learning &amp; Work</div>
+      <h1>专注探索，简洁构建。</h1>
+      <p>
+        你好，这里是 Jing 的个人学习与工作空间。记录物理科研思考、交互式教学项目与日常工程实践。
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-apple">查看精选项目</a>
+        <a href="#focus" class="link-apple">正在关注 ›</a>
+      </div>
+    </section>
+
+    <!-- Bento Grid -->
+    <section id="projects" class="section">
+      <div class="section-label">精选项目 · Featured Work</div>
+      <div class="bento">
+        <!-- Featured Project: Spintronics Portal -->
+        <article class="card span-12">
+          <div class="featured-grid">
+            <div>
+              <div class="card-kicker">WEB APPLICATION · PHYSICS EDUCATION</div>
+              <h2>自旋电子学导论与器件物理</h2>
+              <p>
+                一套面向前沿物理教学的交互式课程平台，集成 6 讲深度在线课件、MTJ / STT / Skyrmion / SHE 四套实时物理可视化演示、在线公式计算器及师生研讨工作台。
+              </p>
+              <div class="tag-row">
+                <span class="tag">交互式物理仿真</span>
+                <span class="tag">36 页在线课件</span>
+                <span class="tag">深浅双主题</span>
+                <span class="tag">Node.js 后端</span>
+              </div>
+              <div style="margin-top: 24px;">
+                <a href="../index.html" class="link-apple">打开课程门户 ›</a>
+              </div>
+            </div>
+
+            <div class="featured-visual" aria-hidden="true">
+              <svg viewBox="0 0 280 175" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="44" y="28" width="192" height="32" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                <rect x="44" y="72" width="192" height="26" rx="8" fill="var(--card)" stroke="var(--border-hover)" stroke-width="1.2"/>
+                <rect x="44" y="110" width="192" height="34" rx="10" fill="var(--pill-bg)" stroke="var(--border-hover)" stroke-width="1.4"/>
+                <circle cx="92" cy="44" r="5" fill="var(--accent)"/>
+                <circle cx="140" cy="44" r="5" fill="var(--accent)"/>
+                <circle cx="188" cy="44" r="5" fill="var(--accent)"/>
+                <text x="140" y="89" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="600">MgO Tunnel Barrier</text>
+                <text x="140" y="131" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="500">Spintronics · Interactive Lab</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Focus & Learning -->
+        <article id="focus" class="card span-7">
+          <div>
+            <div class="card-kicker">NOW · 近期学习与研究</div>
+            <h3>当前专注的三个方向</h3>
+            <ul class="clean-list">
+              <li>
+                <span>自旋电子学与下一代非易失存储器件</span>
+                <span class="meta">核心研究</span>
+              </li>
+              <li>
+                <span>科学计算可视化与交互式网页开发</span>
+                <span class="meta">工程实践</span>
+              </li>
+              <li>
+                <span>微磁学仿真（MuMax3）与文献精读体系</span>
+                <span class="meta">持续积累</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Quick Scratchpad (Local Persistence) -->
+        <article class="card span-5">
+          <div>
+            <div class="card-kicker">SCRATCHPAD · 随手便签</div>
+            <h3>今日待办与灵感</h3>
+            <div class="note-box">
+              <textarea id="quickNote" class="note-input" placeholder="记下今天的学习计划、论文灵感或工作备忘（自动保存在本地）..."></textarea>
+              <div class="note-status">
+                <span id="noteSavedText">自动保存在当前浏览器</span>
+                <span id="clockText"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" style="padding-top: 0;">
+      <div class="contact-card">
+        <h2>保持联系</h2>
+        <p>欢迎交流物理科研、技术开发或任何有意思的想法。</p>
+        <div class="contact-links">
+          <a href="mailto:hello@jing-work.studio" class="btn-apple">发送邮件</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 jing-work.studio
+  </footer>
+
+  <script>
+    (function () {
+      const THEME_KEY = "jing-work-theme";
+      const NOTE_KEY = "jing-work-quick-note";
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem(THEME_KEY, t);
+        btn.textContent = t === "dark" ? "☀️" : "🌙";
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+
+      btn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      const noteEl = document.getElementById("quickNote");
+      const savedText = document.getElementById("noteSavedText");
+      noteEl.value = localStorage.getItem(NOTE_KEY) || "";
+      noteEl.addEventListener("input", () => {
+        localStorage.setItem(NOTE_KEY, noteEl.value);
+        savedText.textContent = "已自动保存";
+      });
+
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("clockText").textContent = now.toLocaleDateString("zh-CN", {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      }
+      updateClock();
+    })();
+  </script>
+</body>
+</html>
