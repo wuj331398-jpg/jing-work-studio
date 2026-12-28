@@ -1,5 +1,5 @@
 ---
-title: 数字IC前端设计
+title: 数字IC设计
 description: RTL 编码、时序分析、跨时钟域与微架构学习记录。
 date: 2026-12-28
 ---

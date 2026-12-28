@@ -211,8 +211,8 @@ plugins:
     options:
       links:
         GitHub: https://github.com/wuj331398-jpg/jing-work-studio
-        关于与近况: /个人生活/关于与近况
-        RSS: /index.xml
+        Contact: /个人生活/关于与近况
+      message: 'Built with <a href="https://quartz.jzhao.xyz/">Quartz</a> · Design inspired by <a href="https://jzhao.xyz/">jzhao.xyz</a> © 2026'
     layout:
       position: footer
       priority: 50

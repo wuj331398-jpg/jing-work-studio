@@ -1,5 +1,5 @@
 ---
-title: 验证
+title: 数字IC验证
 description: 数字 IC 验证方法学、UVM、SVA 与仿真调试记录。
 date: 2026-12-27
 ---
