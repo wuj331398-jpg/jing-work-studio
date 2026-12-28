@@ -1,0 +1,329 @@
+@use "./variables.scss" as *;
+
+// ==========================================================================
+// jing-work.studio — Gwern.net × jzhao.xyz Editorial Digital Garden Theme
+// ==========================================================================
+
+:root {
+  --editorial-shadow: 4px 4px 0 0 color-mix(in srgb, var(--dark) 16%, transparent);
+  --editorial-border: color-mix(in srgb, var(--dark) 22%, transparent);
+  --editorial-dotted: color-mix(in srgb, var(--dark) 30%, transparent);
+}
+
+:root[saved-theme="dark"] {
+  --editorial-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.55);
+  --editorial-border: color-mix(in srgb, var(--secondary) 28%, transparent);
+  --editorial-dotted: color-mix(in srgb, var(--secondary) 32%, transparent);
+}
+
+// Crisp CJK + Latin serif fallback stack & comfortable reading rhythm
+body {
+  font-family: var(--bodyFont), "Noto Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+  line-height: 1.84;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.page-title,
+.article-title {
+  font-family: var(--headerFont), "Noto Serif SC", "Songti SC", "STZhongsong", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+p,
+li,
+tbody {
+  line-height: 1.84;
+}
+
+// Architectural hairline dividers on desktop sidebars
+.page > #quartz-body {
+  .sidebar.left {
+    @media all and ($desktop) {
+      border-right: 1px solid var(--lightgray);
+    }
+  }
+  .sidebar.right {
+    @media all and ($desktop) {
+      border-left: 1px solid var(--lightgray);
+    }
+  }
+}
+
+// Quiet, slim scrollbars for Windows/WebKit
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lightgray);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray);
+}
+
+// Site wordmark
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+
+  a {
+    color: var(--dark);
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+}
+
+// Article title & metadata rhythm
+.article-title {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.24;
+  margin: 0.9rem 0 0.45rem;
+}
+
+.content-meta {
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+// jzhao.xyz signature sharp square vermilion tag stamps
+ul.tags {
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+a.internal.tag-link {
+  border-radius: 0;
+  padding: 0.16rem 0.48rem;
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tertiary);
+  background-color: var(--highlight);
+  border-bottom: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: var(--tertiary);
+    color: var(--light);
+  }
+}
+
+:root[saved-theme="dark"] a.internal.tag-link {
+  color: #f38262;
+  background-color: rgba(226, 91, 53, 0.2);
+
+  &:hover {
+    background-color: var(--tertiary);
+    color: var(--light);
+  }
+}
+
+// jzhao.xyz vermilion-underlined wikilinks + Gwern tiny superscript sigil
+article a.internal:not(.tag-link):not(.footnote-link) {
+  color: var(--secondary);
+  background-color: var(--highlight);
+  border-radius: 0;
+  padding: 0.02rem 0.22rem;
+  border-bottom: 1.5px solid var(--tertiary);
+  font-weight: 600;
+
+  &::after {
+    content: "◦";
+    font-size: 0.72em;
+    vertical-align: super;
+    margin-left: 2px;
+    color: var(--tertiary);
+    font-weight: 400;
+  }
+
+  &:hover {
+    color: var(--dark);
+    background-color: color-mix(in srgb, var(--tertiary) 18%, transparent);
+  }
+
+  &.broken {
+    background-color: transparent;
+    border-bottom: 1px dashed var(--gray);
+    color: var(--gray);
+    &::after {
+      content: "?";
+      color: var(--gray);
+    }
+  }
+}
+
+article a.footnote-link {
+  background-color: transparent;
+  color: var(--tertiary);
+  font-family: var(--codeFont);
+  font-size: 0.78em;
+  border-bottom: none;
+  padding: 0 2px;
+}
+
+// Gwern-inspired framed drop-cap on the opening paragraph of articles
+article.popover-hint > p:first-of-type::first-letter,
+article.popover-hint .markdown-preview-view > .el-p:first-child > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+  font-size: 2.75em;
+  font-weight: 700;
+  line-height: 0.94;
+  padding: 0.1em 0.16em 0.08em 0.14em;
+  margin: 0.08em 0.22em 0.04em 0;
+  color: var(--dark);
+  background: color-mix(in srgb, var(--lightgray) 55%, var(--light));
+  border: 1px solid var(--editorial-border);
+}
+
+// Gwern dotted section rules & subtle § sigil on H2 headings
+article h2 {
+  margin-top: 2.15rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dotted var(--editorial-dotted);
+
+  &::before {
+    content: "§ ";
+    color: var(--tertiary);
+    font-weight: 400;
+    opacity: 0.75;
+  }
+}
+
+// Gwern 4-point star list markers (preserving Obsidian checkboxes)
+article ul:not(.tags):not(.section-ul) {
+  list-style: none;
+  padding-left: 1.35rem;
+
+  & > li:not(:has(> input[type="checkbox"])) {
+    position: relative;
+    margin-bottom: 0.45rem;
+
+    &::before {
+      content: "✦";
+      position: absolute;
+      left: -1.2rem;
+      top: 0.18em;
+      font-size: 0.62em;
+      color: var(--tertiary);
+      opacity: 0.85;
+    }
+  }
+}
+
+// jzhao.xyz large opening-quote blockquotes
+article blockquote {
+  position: relative;
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.15rem 0.8rem 2.3rem;
+  background: color-mix(in srgb, var(--lightgray) 45%, var(--light));
+  border-left: 2px solid var(--dark);
+  font-style: italic;
+
+  &::before {
+    content: "“";
+    position: absolute;
+    left: 0.65rem;
+    top: 0.1rem;
+    font-family: var(--headerFont), Georgia, serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    font-style: normal;
+    color: var(--tertiary);
+    opacity: 0.58;
+  }
+}
+
+// Sharp editorial callouts
+.callout {
+  border-radius: 0;
+  border-width: 1px;
+  border-left-width: 3px;
+  box-shadow: var(--editorial-shadow);
+}
+
+// Gwern classic double-ruled monograph tables
+.table-container > table,
+article table {
+  width: 100%;
+  margin: 1.4rem 0;
+  border-collapse: collapse;
+  border-top: 2px solid var(--dark);
+  border-bottom: 2px solid var(--dark);
+
+  th {
+    font-family: var(--codeFont);
+    font-size: 0.82rem;
+    color: var(--gray);
+    border-bottom: 1px solid var(--editorial-border);
+    padding: 0.55rem 0.7rem;
+  }
+
+  td {
+    padding: 0.55rem 0.7rem;
+  }
+
+  tr {
+    border-bottom: 1px dotted var(--editorial-dotted);
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Gwern-inspired square popover preview card with print offset shadow
+.popover > .popover-inner {
+  border-radius: 0;
+  border: 1px solid var(--dark);
+  background-color: var(--light);
+  box-shadow: var(--editorial-shadow);
+}
+
+// Crisp square framing for Search bar, Graph container & Explorer
+.search > .search-button {
+  border-radius: 0;
+  border: 1px solid var(--editorial-border);
+  background-color: transparent;
+}
+
+.graph > .graph-outer {
+  border-radius: 0;
+  border: 1px solid var(--editorial-border);
+  box-shadow: var(--editorial-shadow);
+}
+
+.search > .search-container > .search-space {
+  border-radius: 0;
+  input,
+  .search-layout {
+    border-radius: 0;
+    border-color: var(--dark);
+  }
+}
+
+// Subtle editorial footer rule
+footer {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1.1rem;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
