@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
   pageTitle: jing-work.studio
-  pageTitleSuffix: " · 数字花园"
+  pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   prefetch: hover
@@ -16,7 +16,10 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Newsreader
+      header:
+        name: Newsreader
+        weights: [400, 600, 700]
+        includeItalic: true
       body: Noto Serif SC
       code: JetBrains Mono
     colors:
@@ -77,6 +80,7 @@ plugins:
     layout:
       position: right
       priority: 10
+      condition: not-index
   - source: "@quartz-community/description"
     enabled: true
     order: 70
@@ -116,70 +120,91 @@ plugins:
     enabled: true
   - source: "@quartz-community/tag-page"
     enabled: true
-  - source: "@quartz-community/explorer"
-    enabled: true
-    options:
-      title: 花园目录
-      folderDefaultState: open
-      folderClickBehavior: link
-    layout:
-      position: left
-      priority: 50
-  - source: "@quartz-community/graph"
-    enabled: false
-    layout:
-      position: right
-      priority: 10
-  - source: "@quartz-community/search"
-    enabled: true
-    layout:
-      position: left
-      priority: 20
-      group: toolbar
-      groupOptions:
-        grow: true
-  - source: "@quartz-community/backlinks"
-    enabled: true
-    layout:
-      position: right
-      priority: 30
-  - source: "@quartz-community/article-title"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 10
-  - source: "@quartz-community/content-meta"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 20
-  - source: "@quartz-community/tag-list"
-    enabled: true
-    layout:
-      position: beforeBody
-      priority: 30
   - source: "@quartz-community/page-title"
     enabled: true
     layout:
       position: left
       priority: 10
+      group: headerRow
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: headerRow
   - source: "@quartz-community/darkmode"
     enabled: false
     layout:
       position: left
       priority: 30
-      group: toolbar
+      group: headerRow
   - source: "@quartz-community/reader-mode"
     enabled: true
     layout:
       position: left
       priority: 35
-      group: toolbar
+      group: headerRow
+      condition: not-index
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: 最近写的
+      limit: 5
+      showTags: false
+      hideTagPages: true
+      hideFolderPages: true
+      linkToMore: 笔记/
+    layout:
+      position: left
+      priority: 40
+      display: desktop-only
+      condition: is-index
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      title: 目录
+      folderDefaultState: open
+      folderClickBehavior: link
+    layout:
+      position: left
+      priority: 50
+      condition: not-index
+  - source: "@quartz-community/graph"
+    enabled: false
+    layout:
+      position: right
+      priority: 5
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 30
+      condition: not-index
   - source: "@quartz-community/breadcrumbs"
     enabled: true
     layout:
       position: beforeBody
       priority: 5
+      condition: not-index
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+      condition: not-index
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+      condition: not-index
+  - source: "@quartz-community/tag-list"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 30
       condition: not-index
   - source: "@quartz-community/comments"
     enabled: false
@@ -193,8 +218,6 @@ plugins:
     layout:
       position: footer
       priority: 50
-  - source: "@quartz-community/recent-notes"
-    enabled: false
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
@@ -219,10 +242,12 @@ plugins:
     enabled: false
 layout:
   groups:
-    toolbar:
-      priority: 35
+    headerRow:
+      priority: 10
       direction: row
       gap: 0.5rem
+      align: center
+      justify: space-between
   byPageType:
     "404":
       positions:

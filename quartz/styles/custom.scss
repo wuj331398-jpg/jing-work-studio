@@ -1,21 +1,20 @@
 @use "./variables.scss" as *;
 
 // ==========================================================================
-// jing-work.studio — Warm Paper Edition (Gwern.net × jzhao.xyz)
-// Strictly warm parchment, walnut ink, amber & terracotta palette only
+// jing-work.studio — jzhao.xyz Homepage × Warm Paper Palette Only
+// Strictly warm cream parchment, espresso/walnut ink, amber & terracotta
 // ==========================================================================
 
 :root {
-  --editorial-shadow: 4px 4px 0 0 rgba(63, 51, 38, 0.14);
-  --editorial-border: rgba(63, 51, 38, 0.22);
-  --editorial-dotted: rgba(63, 51, 38, 0.28);
+  --editorial-shadow: 4px 4px 0 0 rgba(45, 34, 24, 0.14);
+  --editorial-border: rgba(45, 34, 24, 0.24);
+  --editorial-dotted: rgba(45, 34, 24, 0.28);
   --warm-surface: #EFE7D6;
 }
 
-// Crisp CJK + Latin serif fallback stack & comfortable reading rhythm
 body {
   font-family: var(--bodyFont), "Noto Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
-  line-height: 1.84;
+  line-height: 1.82;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -33,24 +32,10 @@ h4,
 p,
 li,
 tbody {
-  line-height: 1.84;
+  line-height: 1.82;
 }
 
-// Classic 3-column architectural hairline dividers on desktop sidebars
-.page > #quartz-body {
-  .sidebar.left {
-    @media all and ($desktop) {
-      border-right: 1px solid var(--lightgray);
-    }
-  }
-  .sidebar.right {
-    @media all and ($desktop) {
-      border-left: 1px solid var(--lightgray);
-    }
-  }
-}
-
-// Quiet, slim warm-toned scrollbars for Windows/WebKit
+// Quiet, slim warm-toned scrollbars
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -65,12 +50,15 @@ tbody {
   background: var(--gray);
 }
 
-// Site wordmark
+// ==========================================================================
+// Left Sidebar — jzhao.xyz Header Row (Wordmark + Borderless Search Icon)
+// ==========================================================================
 .page-title {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 0.2rem;
+  margin: 0;
+  line-height: 1.2;
 
   a {
     color: var(--dark);
@@ -80,28 +68,252 @@ tbody {
   }
 }
 
-// Article title & metadata rhythm
+// jzhao.xyz minimalist borderless search icon (clicking still opens full search modal)
+.search {
+  max-width: fit-content !important;
+  min-width: auto !important;
+  flex-grow: 0 !important;
+
+  & > .search-button {
+    background: transparent !important;
+    border: none !important;
+    padding: 0.2rem !important;
+    height: auto !important;
+    width: auto !important;
+    color: var(--dark);
+
+    & > p {
+      display: none !important;
+    }
+
+    & > svg {
+      margin: 0 !important;
+      width: 18px;
+      height: 18px;
+      color: var(--darkgray);
+      transition: color 0.15s ease;
+    }
+
+    &:hover > svg {
+      color: var(--tertiary);
+    }
+  }
+
+  & > .search-container > .search-space {
+    border-radius: 0;
+    input,
+    .search-layout {
+      border-radius: 0;
+      border-color: var(--dark);
+    }
+  }
+}
+
+// jzhao.xyz left-sidebar Recent Notes typography
+.recent-notes {
+  margin-top: 1.15rem;
+
+  & > h3 {
+    font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 0.85rem 0;
+  }
+
+  & > ul.recent-ul {
+    & > li.recent-li {
+      margin: 0 0 1.05rem 0;
+
+      .section > .desc > h3 {
+        margin: 0 0 0.15rem 0;
+        font-size: 0.96rem;
+        line-height: 1.42;
+
+        a {
+          color: var(--secondary);
+          font-weight: 600;
+          border-bottom: none;
+          background: transparent;
+          padding: 0;
+          &::after {
+            display: none;
+          }
+          &:hover {
+            color: var(--tertiary);
+          }
+        }
+      }
+
+      .section > .meta {
+        margin: 0;
+        font-family: var(--headerFont), "Kaiti SC", Georgia, serif;
+        font-style: italic;
+        font-size: 0.84rem;
+        color: var(--gray);
+        opacity: 0.9;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  & > p {
+    margin-top: 0.4rem;
+    font-size: 0.88rem;
+
+    a {
+      color: var(--gray);
+      border-bottom: 1px solid var(--lightgray);
+      font-weight: 400;
+      &:hover {
+        color: var(--tertiary);
+        border-bottom-color: var(--tertiary);
+      }
+    }
+  }
+}
+
+// ==========================================================================
+// Homepage (body[data-slug="index"]) — Faithful jzhao.xyz Layout in Warm Tone
+// ==========================================================================
+body[data-slug="index"] {
+  .page > #quartz-body {
+    .page-header {
+      margin: $topSpacing 0 0 0;
+      @media all and ($mobile) {
+        margin-top: 1.25rem;
+      }
+    }
+  }
+
+  // Double-framed Bayer-dithered banner (exact jzhao.xyz proportion & framing)
+  .dappled-frame {
+    border: 1px solid var(--dark);
+    padding: 3px;
+    background: var(--light);
+    margin: 0 0 1.65rem 0;
+
+    p {
+      margin: 0;
+      line-height: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 172px;
+      object-fit: cover;
+      image-rendering: pixelated;
+      margin: 0;
+      border-radius: 0;
+      border: 1px solid var(--dark);
+
+      @media all and ($mobile) {
+        height: 124px;
+      }
+    }
+  }
+
+  // Handwritten / literary italic "Welcome!" & "- jing :)" script
+  .poetry {
+    font-family: var(--headerFont), "Kaiti SC", "STKaiti", Georgia, serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--darkgray);
+    margin: 0 0 1.25rem 0;
+  }
+
+  .poetry.signoff {
+    margin-top: 1.55rem;
+    margin-bottom: 0.5rem;
+  }
+
+  article p {
+    margin: 0 0 1.12rem 0;
+    font-size: 1rem;
+    color: var(--darkgray);
+  }
+
+  article ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin: 0.4rem 0 1.2rem 0;
+
+    li {
+      margin-bottom: 0.45rem;
+      &::marker {
+        color: var(--dark);
+      }
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
+// ==========================================================================
+// Centered Terracotta "* * *" Divider & Quiet Footer (Exact jzhao.xyz)
+// ==========================================================================
+hr {
+  overflow: visible;
+  height: auto;
+  background: transparent;
+  border: none;
+  text-align: center;
+  margin: 2.4rem auto 1.6rem;
+
+  &::after {
+    content: "* * *";
+    display: inline-block;
+    color: var(--tertiary);
+    font-family: var(--headerFont), Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 0.55em;
+    padding-left: 0.55em;
+  }
+}
+
+footer {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--gray);
+  opacity: 0.85;
+
+  a {
+    color: var(--gray);
+    font-weight: 500;
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+}
+
+// ==========================================================================
+// Internal Links, Tags, Sub-Page Monograph Details & Warm Callouts
+// ==========================================================================
 .article-title {
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-size: clamp(1.85rem, 3vw, 2.3rem);
   font-weight: 700;
   line-height: 1.24;
   margin: 0.9rem 0 0.45rem;
 }
 
 .content-meta {
-  font-family: var(--codeFont);
-  font-size: 0.8rem;
+  font-family: var(--headerFont), var(--codeFont), serif;
+  font-style: italic;
+  font-size: 0.92rem;
   color: var(--gray);
   margin-top: 0;
   margin-bottom: 0.75rem;
 }
 
-// jzhao.xyz signature sharp square terracotta tag stamps
 ul.tags {
   gap: 0.4rem;
-  margin: 0.5rem 0 1.35rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--lightgray);
+  margin: 0.45rem 0 1.3rem;
 }
 
 a.internal.tag-link {
@@ -121,37 +333,23 @@ a.internal.tag-link {
   }
 }
 
-// jzhao.xyz warm rust/terracotta wikilinks + Gwern tiny superscript sigil
+// jzhao.xyz underlined warm links
 article a.internal:not(.tag-link):not(.footnote-link) {
   color: var(--secondary);
-  background-color: var(--highlight);
+  background-color: transparent;
   border-radius: 0;
-  padding: 0.02rem 0.22rem;
+  padding: 0 0.06rem;
   border-bottom: 1.5px solid var(--tertiary);
   font-weight: 600;
 
-  &::after {
-    content: "◦";
-    font-size: 0.72em;
-    vertical-align: super;
-    margin-left: 2px;
-    color: var(--tertiary);
-    font-weight: 400;
-  }
-
   &:hover {
     color: var(--dark);
-    background-color: rgba(196, 81, 44, 0.18);
+    background-color: var(--highlight);
   }
 
   &.broken {
-    background-color: transparent;
     border-bottom: 1px dashed var(--gray);
     color: var(--gray);
-    &::after {
-      content: "?";
-      color: var(--gray);
-    }
   }
 }
 
@@ -164,53 +362,32 @@ article a.footnote-link {
   padding: 0 2px;
 }
 
-// Gwern-inspired framed drop-cap on the opening paragraph of articles
-article.popover-hint > p:first-of-type::first-letter,
-article.popover-hint .markdown-preview-view > .el-p:first-child > p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--headerFont), "Noto Serif SC", Georgia, serif;
-  font-size: 2.75em;
-  font-weight: 700;
-  line-height: 0.94;
-  padding: 0.1em 0.16em 0.08em 0.14em;
-  margin: 0.08em 0.22em 0.04em 0;
-  color: var(--dark);
-  background: var(--warm-surface);
-  border: 1px solid var(--editorial-border);
-}
-
-// Gwern dotted section rules & subtle § sigil on H2 headings
-article h2 {
-  margin-top: 2.15rem;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px dotted var(--editorial-dotted);
-
-  &::before {
-    content: "§ ";
-    color: var(--tertiary);
-    font-weight: 400;
-    opacity: 0.8;
+// Subpage editorial enhancements (keeps homepage clean & faithful to jzhao.xyz)
+body:not([data-slug="index"]) {
+  article h2 {
+    margin-top: 2.1rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px dotted var(--editorial-dotted);
   }
-}
 
-// Gwern 4-point star list markers (preserving Obsidian checkboxes)
-article ul:not(.tags):not(.section-ul) {
-  list-style: none;
-  padding-left: 1.35rem;
+  article ul:not(.tags):not(.section-ul) {
+    list-style: none;
+    padding-left: 1.3rem;
 
-  & > li:not(:has(> input[type="checkbox"])) {
-    position: relative;
-    margin-bottom: 0.45rem;
+    & > li:not(:has(> input[type="checkbox"])) {
+      position: relative;
+      margin-bottom: 0.45rem;
 
-    &::before {
-      content: "✦";
-      position: absolute;
-      left: -1.2rem;
-      top: 0.18em;
-      font-size: 0.62em;
-      color: var(--tertiary);
-      opacity: 0.85;
+      &::before {
+        content: "✦";
+        position: absolute;
+        left: -1.15rem;
+        top: 0.18em;
+        font-size: 0.62em;
+        color: var(--tertiary);
+        opacity: 0.85;
+      }
     }
   }
 }
@@ -218,8 +395,8 @@ article ul:not(.tags):not(.section-ul) {
 // jzhao.xyz large opening-quote warm parchment blockquotes
 article blockquote {
   position: relative;
-  margin: 1.4rem 0;
-  padding: 0.8rem 1.15rem 0.8rem 2.3rem;
+  margin: 1.35rem 0;
+  padding: 0.75rem 1.15rem 0.75rem 2.2rem;
   background: var(--warm-surface);
   border-left: 2px solid var(--secondary);
   font-style: italic;
@@ -227,10 +404,10 @@ article blockquote {
   &::before {
     content: "“";
     position: absolute;
-    left: 0.65rem;
+    left: 0.6rem;
     top: 0.1rem;
     font-family: var(--headerFont), Georgia, serif;
-    font-size: 2.2rem;
+    font-size: 2.1rem;
     line-height: 1;
     font-style: normal;
     color: var(--tertiary);
@@ -238,11 +415,11 @@ article blockquote {
   }
 }
 
-// Unify ALL callouts strictly into the warm terracotta / amber palette (no cold blue/green/purple)
+// Strictly warm Callouts (zero cold blue/green/purple)
 .callout,
 .callout[data-callout] {
   --color: #9E472A !important;
-  --border: rgba(158, 71, 42, 0.34) !important;
+  --border: rgba(158, 71, 42, 0.32) !important;
   --bg: #EFE7D6 !important;
   border-radius: 0;
   border: 1px solid var(--border);
@@ -255,11 +432,11 @@ article blockquote {
   }
 }
 
-// Gwern classic double-ruled monograph tables
+// Gwern double-ruled tables
 .table-container > table,
 article table {
   width: 100%;
-  margin: 1.4rem 0;
+  margin: 1.35rem 0;
   border-collapse: collapse;
   border-top: 2px solid var(--dark);
   border-bottom: 2px solid var(--dark);
@@ -269,11 +446,11 @@ article table {
     font-size: 0.82rem;
     color: var(--gray);
     border-bottom: 1px solid var(--editorial-border);
-    padding: 0.55rem 0.7rem;
+    padding: 0.5rem 0.7rem;
   }
 
   td {
-    padding: 0.55rem 0.7rem;
+    padding: 0.5rem 0.7rem;
   }
 
   tr {
@@ -284,7 +461,7 @@ article table {
   }
 }
 
-// Gwern-inspired square popover preview card with warm print offset shadow
+// Crisp square hover popover with subtle print shadow
 .popover > .popover-inner {
   border-radius: 0;
   border: 1px solid var(--dark);
@@ -292,23 +469,6 @@ article table {
   box-shadow: var(--editorial-shadow);
 }
 
-// Crisp square framing for Search bar & Explorer
-.search > .search-button {
-  border-radius: 0;
-  border: 1px solid var(--editorial-border);
-  background-color: transparent;
-}
-
-.search > .search-container > .search-space {
-  border-radius: 0;
-  input,
-  .search-layout {
-    border-radius: 0;
-    border-color: var(--dark);
-  }
-}
-
-// Warm-toned code blocks & inline code
 code {
   background: var(--warm-surface);
   color: var(--dark);
@@ -319,13 +479,4 @@ pre {
   border-radius: 0;
   border-color: var(--lightgray);
   background-color: var(--warm-surface);
-}
-
-// Subtle editorial footer rule
-footer {
-  border-top: 1px solid var(--lightgray);
-  padding-top: 1.1rem;
-  margin-top: 3rem;
-  font-size: 0.85rem;
-  color: var(--gray);
 }
