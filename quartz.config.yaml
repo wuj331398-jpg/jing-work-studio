@@ -21,25 +21,25 @@ configuration:
       code: JetBrains Mono
     colors:
       lightMode:
-        light: "#F6F1E5"
-        lightgray: "#E3D9C0"
-        gray: "#7B715E"
-        darkgray: "#253A5E"
-        dark: "#16294E"
-        secondary: "#1E4474"
-        tertiary: "#C24124"
-        highlight: rgba(194, 65, 36, 0.10)
-        textHighlight: "#E8BD4C55"
+        light: "#F7F2E7"
+        lightgray: "#E5DAC5"
+        gray: "#8A7A65"
+        darkgray: "#3F3326"
+        dark: "#231A12"
+        secondary: "#9E472A"
+        tertiary: "#C4512C"
+        highlight: rgba(196, 81, 44, 0.10)
+        textHighlight: "#E8B95255"
       darkMode:
-        light: "#07162B"
-        lightgray: "#142A47"
-        gray: "#7693B8"
-        darkgray: "#C9DBF0"
-        dark: "#EEF4FC"
-        secondary: "#92BCE2"
-        tertiary: "#E25B35"
-        highlight: rgba(226, 91, 53, 0.16)
-        textHighlight: "#E25B3544"
+        light: "#F7F2E7"
+        lightgray: "#E5DAC5"
+        gray: "#8A7A65"
+        darkgray: "#3F3326"
+        dark: "#231A12"
+        secondary: "#9E472A"
+        tertiary: "#C4512C"
+        highlight: rgba(196, 81, 44, 0.10)
+        textHighlight: "#E8B95255"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -59,8 +59,8 @@ plugins:
     enabled: true
     options:
       theme:
-        light: github-light
-        dark: github-dark
+        light: solarized-light
+        dark: solarized-light
     order: 60
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
@@ -72,11 +72,11 @@ plugins:
       enableCheckbox: true
     order: 40
   - source: "@quartz-community/table-of-contents"
-    enabled: false
+    enabled: true
     order: 50
     layout:
       position: right
-      priority: 30
+      priority: 10
   - source: "@quartz-community/description"
     enabled: true
     order: 70
@@ -139,10 +139,10 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: false
+    enabled: true
     layout:
       position: right
-      priority: 50
+      priority: 30
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
@@ -164,7 +164,7 @@ plugins:
       position: left
       priority: 10
   - source: "@quartz-community/darkmode"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 30

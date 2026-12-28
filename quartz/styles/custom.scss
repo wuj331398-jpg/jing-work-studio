@@ -1,19 +1,15 @@
 @use "./variables.scss" as *;
 
 // ==========================================================================
-// jing-work.studio — Gwern.net × jzhao.xyz Editorial Digital Garden Theme
+// jing-work.studio — Warm Paper Edition (Gwern.net × jzhao.xyz)
+// Strictly warm parchment, walnut ink, amber & terracotta palette only
 // ==========================================================================
 
 :root {
-  --editorial-shadow: 4px 4px 0 0 color-mix(in srgb, var(--dark) 16%, transparent);
-  --editorial-border: color-mix(in srgb, var(--dark) 22%, transparent);
-  --editorial-dotted: color-mix(in srgb, var(--dark) 30%, transparent);
-}
-
-:root[saved-theme="dark"] {
-  --editorial-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.55);
-  --editorial-border: color-mix(in srgb, var(--secondary) 28%, transparent);
-  --editorial-dotted: color-mix(in srgb, var(--secondary) 32%, transparent);
+  --editorial-shadow: 4px 4px 0 0 rgba(63, 51, 38, 0.14);
+  --editorial-border: rgba(63, 51, 38, 0.22);
+  --editorial-dotted: rgba(63, 51, 38, 0.28);
+  --warm-surface: #EFE7D6;
 }
 
 // Crisp CJK + Latin serif fallback stack & comfortable reading rhythm
@@ -40,45 +36,21 @@ tbody {
   line-height: 1.84;
 }
 
-// Clean 2-column editorial layout (no right sidebar)
-.page {
-  max-width: 1180px;
-}
-
+// Classic 3-column architectural hairline dividers on desktop sidebars
 .page > #quartz-body {
-  @media all and ($desktop) {
-    grid-template-columns: 290px minmax(0, 1fr);
-    grid-template-areas:
-      "grid-sidebar-left grid-header"
-      "grid-sidebar-left grid-center"
-      "grid-sidebar-left grid-footer";
-    column-gap: 3.5rem;
-    padding-right: 3rem;
-  }
-
   .sidebar.left {
     @media all and ($desktop) {
       border-right: 1px solid var(--lightgray);
     }
   }
-
   .sidebar.right {
-    display: none !important;
-  }
-
-  .page-header,
-  .center,
-  footer {
     @media all and ($desktop) {
-      max-width: 760px;
-      width: 100%;
-      margin-left: auto;
-      margin-right: auto;
+      border-left: 1px solid var(--lightgray);
     }
   }
 }
 
-// Quiet, slim scrollbars for Windows/WebKit
+// Quiet, slim warm-toned scrollbars for Windows/WebKit
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -124,7 +96,7 @@ tbody {
   margin-bottom: 0.75rem;
 }
 
-// jzhao.xyz signature sharp square vermilion tag stamps
+// jzhao.xyz signature sharp square terracotta tag stamps
 ul.tags {
   gap: 0.4rem;
   margin: 0.5rem 0 1.35rem;
@@ -149,17 +121,7 @@ a.internal.tag-link {
   }
 }
 
-:root[saved-theme="dark"] a.internal.tag-link {
-  color: #f38262;
-  background-color: rgba(226, 91, 53, 0.2);
-
-  &:hover {
-    background-color: var(--tertiary);
-    color: var(--light);
-  }
-}
-
-// jzhao.xyz vermilion-underlined wikilinks + Gwern tiny superscript sigil
+// jzhao.xyz warm rust/terracotta wikilinks + Gwern tiny superscript sigil
 article a.internal:not(.tag-link):not(.footnote-link) {
   color: var(--secondary);
   background-color: var(--highlight);
@@ -179,7 +141,7 @@ article a.internal:not(.tag-link):not(.footnote-link) {
 
   &:hover {
     color: var(--dark);
-    background-color: color-mix(in srgb, var(--tertiary) 18%, transparent);
+    background-color: rgba(196, 81, 44, 0.18);
   }
 
   &.broken {
@@ -213,7 +175,7 @@ article.popover-hint .markdown-preview-view > .el-p:first-child > p:first-of-typ
   padding: 0.1em 0.16em 0.08em 0.14em;
   margin: 0.08em 0.22em 0.04em 0;
   color: var(--dark);
-  background: color-mix(in srgb, var(--lightgray) 55%, var(--light));
+  background: var(--warm-surface);
   border: 1px solid var(--editorial-border);
 }
 
@@ -228,7 +190,7 @@ article h2 {
     content: "§ ";
     color: var(--tertiary);
     font-weight: 400;
-    opacity: 0.75;
+    opacity: 0.8;
   }
 }
 
@@ -253,13 +215,13 @@ article ul:not(.tags):not(.section-ul) {
   }
 }
 
-// jzhao.xyz large opening-quote blockquotes
+// jzhao.xyz large opening-quote warm parchment blockquotes
 article blockquote {
   position: relative;
   margin: 1.4rem 0;
   padding: 0.8rem 1.15rem 0.8rem 2.3rem;
-  background: color-mix(in srgb, var(--lightgray) 45%, var(--light));
-  border-left: 2px solid var(--dark);
+  background: var(--warm-surface);
+  border-left: 2px solid var(--secondary);
   font-style: italic;
 
   &::before {
@@ -272,16 +234,25 @@ article blockquote {
     line-height: 1;
     font-style: normal;
     color: var(--tertiary);
-    opacity: 0.58;
+    opacity: 0.65;
   }
 }
 
-// Sharp editorial callouts
-.callout {
+// Unify ALL callouts strictly into the warm terracotta / amber palette (no cold blue/green/purple)
+.callout,
+.callout[data-callout] {
+  --color: #9E472A !important;
+  --border: rgba(158, 71, 42, 0.34) !important;
+  --bg: #EFE7D6 !important;
   border-radius: 0;
-  border-width: 1px;
-  border-left-width: 3px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--color);
+  background-color: var(--bg);
   box-shadow: var(--editorial-shadow);
+
+  .callout-title {
+    color: var(--color);
+  }
 }
 
 // Gwern classic double-ruled monograph tables
@@ -313,7 +284,7 @@ article table {
   }
 }
 
-// Gwern-inspired square popover preview card with print offset shadow
+// Gwern-inspired square popover preview card with warm print offset shadow
 .popover > .popover-inner {
   border-radius: 0;
   border: 1px solid var(--dark);
@@ -321,17 +292,11 @@ article table {
   box-shadow: var(--editorial-shadow);
 }
 
-// Crisp square framing for Search bar, Graph container & Explorer
+// Crisp square framing for Search bar & Explorer
 .search > .search-button {
   border-radius: 0;
   border: 1px solid var(--editorial-border);
   background-color: transparent;
-}
-
-.graph > .graph-outer {
-  border-radius: 0;
-  border: 1px solid var(--editorial-border);
-  box-shadow: var(--editorial-shadow);
 }
 
 .search > .search-container > .search-space {
@@ -341,6 +306,19 @@ article table {
     border-radius: 0;
     border-color: var(--dark);
   }
+}
+
+// Warm-toned code blocks & inline code
+code {
+  background: var(--warm-surface);
+  color: var(--dark);
+  border-radius: 0;
+}
+
+pre {
+  border-radius: 0;
+  border-color: var(--lightgray);
+  background-color: var(--warm-surface);
 }
 
 // Subtle editorial footer rule
