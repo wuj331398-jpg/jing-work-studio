@@ -1,9 +1,9 @@
 ---
-title:DBS实验方案
-desctiption:实验方案、设备等
-tag:
-  -研究
-date:2026-12-29
+title: DBS实验方案
+description: 实验方案、设备等
+tags:
+  - 研究
+date: 2026-12-29
 ---
 ## 实验仪器
 
