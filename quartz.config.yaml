@@ -24,9 +24,9 @@ configuration:
       code: JetBrains Mono
     colors:
       lightMode:
-        light: "#F7F2E7"
-        lightgray: "#E5DAC5"
-        gray: "#8A7A65"
+        light: "#F3E7D3"
+        lightgray: "#DECDB2"
+        gray: "#85725C"
         darkgray: "#3F3326"
         dark: "#231A12"
         secondary: "#9E472A"
@@ -34,9 +34,9 @@ configuration:
         highlight: rgba(196, 81, 44, 0.10)
         textHighlight: "#E8B95255"
       darkMode:
-        light: "#F7F2E7"
-        lightgray: "#E5DAC5"
-        gray: "#8A7A65"
+        light: "#F3E7D3"
+        lightgray: "#DECDB2"
+        gray: "#85725C"
         darkgray: "#3F3326"
         dark: "#231A12"
         secondary: "#9E472A"

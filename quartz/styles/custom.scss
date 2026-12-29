@@ -9,7 +9,7 @@
   --editorial-shadow: 4px 4px 0 0 rgba(45, 34, 24, 0.14);
   --editorial-border: rgba(45, 34, 24, 0.24);
   --editorial-dotted: rgba(45, 34, 24, 0.28);
-  --warm-surface: #EFE7D6;
+  --warm-surface: #E9D9BE;
 }
 
 body {
@@ -446,6 +446,25 @@ body[data-slug="index"] {
       }
     }
   }
+
+  // Homepage red-dot hover cursor replacing default pointer & highlight hover box
+  a,
+  a *,
+  button,
+  button *,
+  .folder-container,
+  .folder-container *,
+  .folder-icon,
+  .folder-icon * {
+    &:hover {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='%23C4512C' stroke='%23F3E7D3' stroke-width='1.2'/%3E%3C/svg%3E") 8 8, pointer !important;
+    }
+  }
+
+  article a.internal:not(.tag-link):not(.footnote-link):hover {
+    background-color: transparent;
+    color: var(--secondary);
+  }
 }
 
 // ==========================================================================
@@ -609,26 +628,41 @@ body:not([data-slug="index"]) {
   }
 }
 
-// jzhao.xyz large opening-quote warm parchment blockquotes
-article blockquote {
+// jzhao.xyz clean frameless blockquote with large hanging opening quote mark
+article blockquote:not(.callout) {
   position: relative;
-  margin: 1.35rem 0;
-  padding: 0.75rem 1.15rem 0.75rem 2.2rem;
-  background: var(--warm-surface);
-  border-left: 2px solid var(--secondary);
-  font-style: italic;
+  margin: 1.5rem 0;
+  padding: 0.1rem 0 0.1rem 2.65rem;
+  background: transparent;
+  border: none;
+  border-left: none;
+  font-style: normal;
+  color: var(--darkgray);
 
   &::before {
     content: "“";
     position: absolute;
-    left: 0.6rem;
-    top: 0.1rem;
-    font-family: var(--headerFont), Georgia, serif;
-    font-size: 2.1rem;
+    left: 0;
+    top: -0.22rem;
+    font-family: Georgia, "Times New Roman", var(--headerFont), serif;
+    font-size: 3.35rem;
+    font-weight: 700;
     line-height: 1;
     font-style: normal;
-    color: var(--tertiary);
-    opacity: 0.65;
+    color: var(--gray);
+    opacity: 0.48;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  p {
+    margin: 0 0 0.65rem 0;
+    line-height: 1.85;
+    color: var(--darkgray);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -637,7 +671,7 @@ article blockquote {
 .callout[data-callout] {
   --color: #9E472A !important;
   --border: rgba(158, 71, 42, 0.32) !important;
-  --bg: #EFE7D6 !important;
+  --bg: #E9D9BE !important;
   border-radius: 0;
   border: 1px solid var(--border);
   border-left: 3px solid var(--color);
