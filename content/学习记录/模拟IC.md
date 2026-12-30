@@ -1,13 +1,40 @@
 ---
 title: 模拟IC
 description: Allen CMOS
-tags: 
-  -learning
+tags:
+  - learning
 date: 2026-12-29
 ---
-[IC圣经练习题库](analog-bibles.tokenzhang.com)
+[IC圣经练习题库](https://analog-bibles.tokenzhang.com)
 
-[100模型榜单](razavi-bench.tokenzhang.com)
+[100模型榜单](https://razavi-bench.tokenzhang.com)
+
+## IC生产过程
+
+- Ideas> system design >schematic design>circuit simulation>layout design >layout verification>mixed-signal integration>tapeout>package and testing
+
+  拥有自己的生产线：IDM，包括三星,AMD，Intel，TI
+
+  Fabless：TSMC/UMC/SMIC
+
+  Ananlog IC design :ADC/DAC/PLL/Power/LDO/
+
+  Digital IC design:RTL coding \Synthesis \place and route\timing analysis
+
+  射频RF信号：<1mv，2GHZ：需要进行变频和信号放大（混频和高频放大器）
+
+  传感器（加速器）：acceleration>MEMS accelerometer>C/Vconversion（将电容转换为电压)>Amplification>A/D Conversion>DSP>digital output
+
+  optical receivers：
+
+  模拟信号>【滤波和放大>A/D】（还包括power和clk）>数字信号
+
+  模拟设计：
+
+  - 链接数字与模拟信号
+  - 对原始信号进行处理和放大
+  - 高速数字电路设计
+  - 混合信号电路和SOC
 
 ## Unit1 CMOS工艺
 
@@ -41,7 +68,7 @@ date: 2026-12-29
 
 - 自对准硅化物技术
 
-  ## MOS器件物理特性
+## MOS器件物理特性
 
   
 
