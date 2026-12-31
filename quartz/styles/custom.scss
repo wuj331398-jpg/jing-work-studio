@@ -747,20 +747,17 @@ pre {
 }
 
 // ==========================================================================
-// Editorial Photo Strip (jzhao.xyz side-by-side uniform-height gallery)
+// Editorial Photo Strip (jzhao.xyz full-width side-by-side uniform gallery)
 // ==========================================================================
 article .photo-strip {
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 6px;
-  overflow-x: auto;
-  overflow-y: hidden;
+  width: 100%;
+  gap: 8px;
+  overflow: hidden;
   margin: 1.45rem 0;
-  padding-bottom: 4px;
   border-radius: 6px;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
 
   .el-p,
   p,
@@ -772,17 +769,17 @@ article .photo-strip {
 
   img {
     display: block !important;
-    height: 220px !important;
-    width: auto !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 260px !important;
     max-width: none !important;
     margin: 0 !important;
-    flex: 0 0 auto;
-    object-fit: cover;
-    border-radius: 0;
-    scroll-snap-align: start;
+    object-fit: cover !important;
+    border-radius: 0 !important;
 
     @media all and ($mobile) {
-      height: 168px !important;
+      height: 185px !important;
     }
   }
 }
